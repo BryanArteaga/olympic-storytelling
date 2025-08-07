@@ -1,0 +1,1016 @@
+{
+  "AIN": {
+    "Gold": 1,
+    "Silver": 3,
+    "Bronze": 1,
+    "total": 5
+  },
+  "Afghanistan": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 2,
+    "total": 2
+  },
+  "Albania": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 2,
+    "total": 2
+  },
+  "Algeria": {
+    "Gold": 7,
+    "Silver": 4,
+    "Bronze": 9,
+    "total": 20
+  },
+  "Argentina": {
+    "Gold": 22,
+    "Silver": 26,
+    "Bronze": 29,
+    "total": 77
+  },
+  "Armenia": {
+    "Gold": 2,
+    "Silver": 9,
+    "Bronze": 7,
+    "total": 18
+  },
+  "Australasia": {
+    "Gold": 3,
+    "Silver": 4,
+    "Bronze": 5,
+    "total": 12
+  },
+  "Australia": {
+    "Gold": 171,
+    "Silver": 192,
+    "Bronze": 210,
+    "total": 573
+  },
+  "Austria": {
+    "Gold": 92,
+    "Silver": 122,
+    "Bronze": 130,
+    "total": 344
+  },
+  "Azerbaijan": {
+    "Gold": 9,
+    "Silver": 13,
+    "Bronze": 27,
+    "total": 49
+  },
+  "Bahamas": {
+    "Gold": 6,
+    "Silver": 2,
+    "Bronze": 6,
+    "total": 14
+  },
+  "Bahrain": {
+    "Gold": 4,
+    "Silver": 2,
+    "Bronze": 1,
+    "total": 7
+  },
+  "Barbados": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Belarus": {
+    "Gold": 20,
+    "Silver": 34,
+    "Bronze": 44,
+    "total": 98
+  },
+  "Belgium": {
+    "Gold": 46,
+    "Silver": 58,
+    "Bronze": 65,
+    "total": 169
+  },
+  "Bermuda": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Bohemia": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 3,
+    "total": 4
+  },
+  "Botswana": {
+    "Gold": 1,
+    "Silver": 2,
+    "Bronze": 0,
+    "total": 3
+  },
+  "Brazil": {
+    "Gold": 33,
+    "Silver": 43,
+    "Bronze": 73,
+    "total": 149
+  },
+  "British West Indies": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 2,
+    "total": 2
+  },
+  "Bulgaria": {
+    "Gold": 55,
+    "Silver": 90,
+    "Bronze": 86,
+    "total": 231
+  },
+  "Burundi": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 2
+  },
+  "Cameroon": {
+    "Gold": 3,
+    "Silver": 1,
+    "Bronze": 2,
+    "total": 6
+  },
+  "Canada": {
+    "Gold": 150,
+    "Silver": 182,
+    "Bronze": 222,
+    "total": 554
+  },
+  "Cape Verde": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Ceylon": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Chile": {
+    "Gold": 3,
+    "Silver": 8,
+    "Bronze": 4,
+    "total": 15
+  },
+  "China": {
+    "Gold": 287,
+    "Silver": 226,
+    "Bronze": 202,
+    "total": 715
+  },
+  "Chinese Taipei": {
+    "Gold": 7,
+    "Silver": 6,
+    "Bronze": 16,
+    "total": 29
+  },
+  "Colombia": {
+    "Gold": 5,
+    "Silver": 12,
+    "Bronze": 16,
+    "total": 33
+  },
+  "Costa Rica": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 2,
+    "total": 4
+  },
+  "Cote d'Ivoire": {
+    "Gold": 1,
+    "Silver": 0,
+    "Bronze": 2,
+    "total": 3
+  },
+  "Croatia": {
+    "Gold": 17,
+    "Silver": 18,
+    "Bronze": 16,
+    "total": 51
+  },
+  "Cuba": {
+    "Gold": 79,
+    "Silver": 67,
+    "Bronze": 83,
+    "total": 229
+  },
+  "Cyprus": {
+    "Gold": 0,
+    "Silver": 2,
+    "Bronze": 0,
+    "total": 2
+  },
+  "Czech Republic": {
+    "Gold": 28,
+    "Silver": 29,
+    "Bronze": 38,
+    "total": 95
+  },
+  "Czechoslovakia": {
+    "Gold": 51,
+    "Silver": 57,
+    "Bronze": 60,
+    "total": 168
+  },
+  "Denmark": {
+    "Gold": 47,
+    "Silver": 77,
+    "Bronze": 80,
+    "total": 204
+  },
+  "Djibouti": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Dominica": {
+    "Gold": 1,
+    "Silver": 0,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Dominican Republic": {
+    "Gold": 4,
+    "Silver": 2,
+    "Bronze": 4,
+    "total": 10
+  },
+  "Ecuador": {
+    "Gold": 2,
+    "Silver": 3,
+    "Bronze": 2,
+    "total": 7
+  },
+  "Egypt": {
+    "Gold": 8,
+    "Silver": 10,
+    "Bronze": 15,
+    "total": 33
+  },
+  "Eritrea": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Estonia": {
+    "Gold": 13,
+    "Silver": 11,
+    "Bronze": 18,
+    "total": 42
+  },
+  "Ethiopia": {
+    "Gold": 23,
+    "Silver": 14,
+    "Bronze": 21,
+    "total": 58
+  },
+  "Federal Republic of Germany": {
+    "Gold": 67,
+    "Silver": 82,
+    "Bronze": 94,
+    "total": 243
+  },
+  "Fiji": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 2
+  },
+  "Finland": {
+    "Gold": 146,
+    "Silver": 150,
+    "Bronze": 182,
+    "total": 478
+  },
+  "France": {
+    "Gold": 273,
+    "Silver": 310,
+    "Bronze": 345,
+    "total": 928
+  },
+  "Gabon": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Georgia": {
+    "Gold": 11,
+    "Silver": 10,
+    "Bronze": 18,
+    "total": 39
+  },
+  "German Democratic Republic": {
+    "Gold": 192,
+    "Silver": 165,
+    "Bronze": 162,
+    "total": 519
+  },
+  "Germany": {
+    "Gold": 307,
+    "Silver": 307,
+    "Bronze": 304,
+    "total": 918
+  },
+  "Ghana": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 3,
+    "total": 4
+  },
+  "Great Britain": {
+    "Gold": 291,
+    "Silver": 325,
+    "Bronze": 338,
+    "total": 954
+  },
+  "Greece": {
+    "Gold": 34,
+    "Silver": 45,
+    "Bronze": 46,
+    "total": 125
+  },
+  "Grenada": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 2,
+    "total": 4
+  },
+  "Guatemala": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 1,
+    "total": 3
+  },
+  "Guyana": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Haiti": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 1,
+    "total": 2
+  },
+  "Hong Kong, British": {
+    "Gold": 1,
+    "Silver": 0,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Hong Kong, China": {
+    "Gold": 2,
+    "Silver": 1,
+    "Bronze": 3,
+    "total": 6
+  },
+  "Hungary": {
+    "Gold": 183,
+    "Silver": 156,
+    "Bronze": 181,
+    "total": 520
+  },
+  "Iceland": {
+    "Gold": 0,
+    "Silver": 2,
+    "Bronze": 2,
+    "total": 4
+  },
+  "Independent Olympic Athletes": {
+    "Gold": 1,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 2
+  },
+  "Independent Participants (ex Yugoslavia)": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 2,
+    "total": 3
+  },
+  "India": {
+    "Gold": 9,
+    "Silver": 8,
+    "Bronze": 17,
+    "total": 34
+  },
+  "Indonesia": {
+    "Gold": 9,
+    "Silver": 13,
+    "Bronze": 13,
+    "total": 35
+  },
+  "Iran": {
+    "Gold": 24,
+    "Silver": 27,
+    "Bronze": 30,
+    "total": 81
+  },
+  "Iraq": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Ireland": {
+    "Gold": 13,
+    "Silver": 10,
+    "Bronze": 15,
+    "total": 38
+  },
+  "Israel": {
+    "Gold": 2,
+    "Silver": 6,
+    "Bronze": 8,
+    "total": 16
+  },
+  "Italy": {
+    "Gold": 261,
+    "Silver": 234,
+    "Bronze": 264,
+    "total": 759
+  },
+  "Ivory Coast": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Jamaica": {
+    "Gold": 20,
+    "Silver": 33,
+    "Bronze": 24,
+    "total": 77
+  },
+  "Jamaica, British": {
+    "Gold": 3,
+    "Silver": 5,
+    "Bronze": 0,
+    "total": 8
+  },
+  "Japan": {
+    "Gold": 179,
+    "Silver": 177,
+    "Bronze": 204,
+    "total": 560
+  },
+  "Jordan": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 2
+  },
+  "Kazakhstan": {
+    "Gold": 16,
+    "Silver": 28,
+    "Bronze": 34,
+    "total": 78
+  },
+  "Kenya": {
+    "Gold": 35,
+    "Silver": 40,
+    "Bronze": 39,
+    "total": 114
+  },
+  "Korea DPR": {
+    "Gold": 16,
+    "Silver": 19,
+    "Bronze": 28,
+    "total": 63
+  },
+  "Korea Republic": {
+    "Gold": 136,
+    "Silver": 126,
+    "Bronze": 117,
+    "total": 379
+  },
+  "Kosovo": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 1,
+    "total": 3
+  },
+  "Kuwait": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 2,
+    "total": 2
+  },
+  "Kyrgyzstan": {
+    "Gold": 0,
+    "Silver": 3,
+    "Bronze": 7,
+    "total": 10
+  },
+  "Latvia": {
+    "Gold": 4,
+    "Silver": 14,
+    "Bronze": 11,
+    "total": 29
+  },
+  "Lebanon": {
+    "Gold": 0,
+    "Silver": 2,
+    "Bronze": 2,
+    "total": 4
+  },
+  "Liechtenstein": {
+    "Gold": 2,
+    "Silver": 2,
+    "Bronze": 6,
+    "total": 10
+  },
+  "Lithuania": {
+    "Gold": 6,
+    "Silver": 8,
+    "Bronze": 15,
+    "total": 29
+  },
+  "Luxembourg": {
+    "Gold": 2,
+    "Silver": 3,
+    "Bronze": 0,
+    "total": 5
+  },
+  "Macedonia": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Malaysia": {
+    "Gold": 0,
+    "Silver": 7,
+    "Bronze": 6,
+    "total": 13
+  },
+  "Mauritius": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Mexico": {
+    "Gold": 13,
+    "Silver": 27,
+    "Bronze": 33,
+    "total": 73
+  },
+  "Mixed Team": {
+    "Gold": 3,
+    "Silver": 2,
+    "Bronze": 4,
+    "total": 9
+  },
+  "Moldova": {
+    "Gold": 0,
+    "Silver": 3,
+    "Bronze": 6,
+    "total": 9
+  },
+  "Mongolia": {
+    "Gold": 2,
+    "Silver": 11,
+    "Bronze": 14,
+    "total": 27
+  },
+  "Montenegro": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Morocco": {
+    "Gold": 7,
+    "Silver": 5,
+    "Bronze": 13,
+    "total": 25
+  },
+  "Mozambique": {
+    "Gold": 1,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 2
+  },
+  "Namibia": {
+    "Gold": 0,
+    "Silver": 4,
+    "Bronze": 0,
+    "total": 4
+  },
+  "Netherlands": {
+    "Gold": 154,
+    "Silver": 149,
+    "Bronze": 165,
+    "total": 468
+  },
+  "Netherlands Antilles": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "New Zealand": {
+    "Gold": 58,
+    "Silver": 36,
+    "Bronze": 49,
+    "total": 143
+  },
+  "Niger": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 1,
+    "total": 2
+  },
+  "Nigeria": {
+    "Gold": 3,
+    "Silver": 10,
+    "Bronze": 12,
+    "total": 25
+  },
+  "Norway": {
+    "Gold": 209,
+    "Silver": 185,
+    "Bronze": 174,
+    "total": 568
+  },
+  "Olympic Athletes from Russia": {
+    "Gold": 2,
+    "Silver": 6,
+    "Bronze": 9,
+    "total": 17
+  },
+  "Pakistan": {
+    "Gold": 4,
+    "Silver": 3,
+    "Bronze": 4,
+    "total": 11
+  },
+  "Panama": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 2,
+    "total": 4
+  },
+  "Paraguay": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Peru": {
+    "Gold": 1,
+    "Silver": 3,
+    "Bronze": 1,
+    "total": 5
+  },
+  "Philippines": {
+    "Gold": 2,
+    "Silver": 3,
+    "Bronze": 9,
+    "total": 14
+  },
+  "Poland": {
+    "Gold": 76,
+    "Silver": 95,
+    "Bronze": 146,
+    "total": 317
+  },
+  "Portugal": {
+    "Gold": 5,
+    "Silver": 10,
+    "Bronze": 13,
+    "total": 28
+  },
+  "Puerto Rico": {
+    "Gold": 1,
+    "Silver": 2,
+    "Bronze": 8,
+    "total": 11
+  },
+  "Qatar": {
+    "Gold": 0,
+    "Silver": 2,
+    "Bronze": 4,
+    "total": 6
+  },
+  "ROC": {
+    "Gold": 5,
+    "Silver": 12,
+    "Bronze": 15,
+    "total": 32
+  },
+  "Refugee Olympic Team": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Republic of China (Taiwan)": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 1,
+    "total": 2
+  },
+  "Romania": {
+    "Gold": 92,
+    "Silver": 98,
+    "Bronze": 124,
+    "total": 314
+  },
+  "Russian Empire": {
+    "Gold": 1,
+    "Silver": 4,
+    "Bronze": 3,
+    "total": 8
+  },
+  "Russian Federation": {
+    "Gold": 193,
+    "Silver": 164,
+    "Bronze": 185,
+    "total": 542
+  },
+  "Saint Lucia": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 2
+  },
+  "Samoa": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Saudi Arabia": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 2,
+    "total": 3
+  },
+  "Senegal": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Serbia": {
+    "Gold": 6,
+    "Silver": 7,
+    "Bronze": 7,
+    "total": 20
+  },
+  "Serbia and Montenegro": {
+    "Gold": 0,
+    "Silver": 2,
+    "Bronze": 0,
+    "total": 2
+  },
+  "Singapore": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 3,
+    "total": 5
+  },
+  "Singapore, British": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Slovakia": {
+    "Gold": 13,
+    "Silver": 16,
+    "Bronze": 10,
+    "total": 39
+  },
+  "Slovenia": {
+    "Gold": 11,
+    "Silver": 17,
+    "Bronze": 22,
+    "total": 50
+  },
+  "South Africa": {
+    "Gold": 27,
+    "Silver": 34,
+    "Bronze": 31,
+    "total": 92
+  },
+  "Spain": {
+    "Gold": 51,
+    "Silver": 69,
+    "Bronze": 55,
+    "total": 175
+  },
+  "Sri Lanka": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Sudan": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Suriname": {
+    "Gold": 1,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 2
+  },
+  "Sweden": {
+    "Gold": 213,
+    "Silver": 226,
+    "Bronze": 242,
+    "total": 681
+  },
+  "Switzerland": {
+    "Gold": 114,
+    "Silver": 124,
+    "Bronze": 131,
+    "total": 369
+  },
+  "Syria": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 1,
+    "total": 3
+  },
+  "Tajikistan": {
+    "Gold": 1,
+    "Silver": 1,
+    "Bronze": 5,
+    "total": 7
+  },
+  "Tanzania": {
+    "Gold": 0,
+    "Silver": 2,
+    "Bronze": 0,
+    "total": 2
+  },
+  "Thailand": {
+    "Gold": 10,
+    "Silver": 11,
+    "Bronze": 18,
+    "total": 39
+  },
+  "Togo": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 1
+  },
+  "Tonga": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Trinidad and Tobago": {
+    "Gold": 3,
+    "Silver": 4,
+    "Bronze": 9,
+    "total": 16
+  },
+  "Trinidad and Tobago, British": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 2,
+    "total": 3
+  },
+  "Tunisia": {
+    "Gold": 5,
+    "Silver": 3,
+    "Bronze": 8,
+    "total": 16
+  },
+  "Turkey": {
+    "Gold": 39,
+    "Silver": 27,
+    "Bronze": 32,
+    "total": 98
+  },
+  "USSR": {
+    "Gold": 473,
+    "Silver": 376,
+    "Bronze": 355,
+    "total": 1204
+  },
+  "Uganda": {
+    "Gold": 3,
+    "Silver": 4,
+    "Bronze": 2,
+    "total": 9
+  },
+  "Ukraine": {
+    "Gold": 40,
+    "Silver": 37,
+    "Bronze": 64,
+    "total": 141
+  },
+  "Unified Team (ex USSR)": {
+    "Gold": 54,
+    "Silver": 44,
+    "Bronze": 37,
+    "total": 135
+  },
+  "Unified Team of Germany": {
+    "Gold": 36,
+    "Silver": 60,
+    "Bronze": 41,
+    "total": 137
+  },
+  "United Arab Emirates": {
+    "Gold": 1,
+    "Silver": 0,
+    "Bronze": 1,
+    "total": 2
+  },
+  "United Arab Republic (Egypt, Syria)": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 1,
+    "total": 2
+  },
+  "United States": {
+    "Gold": 1177,
+    "Silver": 955,
+    "Bronze": 843,
+    "total": 2975
+  },
+  "Unknown": {
+    "Gold": 0,
+    "Silver": 0,
+    "Bronze": 0,
+    "total": 0
+  },
+  "Uruguay": {
+    "Gold": 2,
+    "Silver": 2,
+    "Bronze": 6,
+    "total": 10
+  },
+  "Uzbekistan": {
+    "Gold": 16,
+    "Silver": 8,
+    "Bronze": 21,
+    "total": 45
+  },
+  "Venezuela": {
+    "Gold": 2,
+    "Silver": 4,
+    "Bronze": 9,
+    "total": 15
+  },
+  "Vietnam": {
+    "Gold": 1,
+    "Silver": 3,
+    "Bronze": 1,
+    "total": 5
+  },
+  "Virgin Islands, US": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 0,
+    "total": 1
+  },
+  "Yugoslavia": {
+    "Gold": 26,
+    "Silver": 32,
+    "Bronze": 29,
+    "total": 87
+  },
+  "Yugoslavia Federal Republic": {
+    "Gold": 2,
+    "Silver": 2,
+    "Bronze": 3,
+    "total": 7
+  },
+  "Zambia": {
+    "Gold": 0,
+    "Silver": 1,
+    "Bronze": 2,
+    "total": 3
+  },
+  "Zimbabwe": {
+    "Gold": 3,
+    "Silver": 4,
+    "Bronze": 1,
+    "total": 8
+  }
+}

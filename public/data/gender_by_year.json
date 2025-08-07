@@ -1,0 +1,224 @@
+{
+  "1896": {
+    "Male": 122,
+    "Female": 0,
+    "Mixed": 0,
+    "total": 122
+  },
+  "1900": {
+    "Male": 212,
+    "Female": 7,
+    "Mixed": 65,
+    "total": 284
+  },
+  "1904": {
+    "Male": 273,
+    "Female": 7,
+    "Mixed": 0,
+    "total": 280
+  },
+  "1908": {
+    "Male": 301,
+    "Female": 12,
+    "Mixed": 12,
+    "total": 325
+  },
+  "1912": {
+    "Male": 263,
+    "Female": 15,
+    "Mixed": 33,
+    "total": 311
+  },
+  "1920": {
+    "Male": 365,
+    "Female": 24,
+    "Mixed": 50,
+    "total": 439
+  },
+  "1924": {
+    "Male": 364,
+    "Female": 33,
+    "Mixed": 30,
+    "total": 427
+  },
+  "1928": {
+    "Male": 294,
+    "Female": 45,
+    "Mixed": 30,
+    "total": 369
+  },
+  "1932": {
+    "Male": 315,
+    "Female": 45,
+    "Mixed": 29,
+    "total": 389
+  },
+  "1936": {
+    "Male": 355,
+    "Female": 51,
+    "Mixed": 33,
+    "total": 439
+  },
+  "1948": {
+    "Male": 374,
+    "Female": 69,
+    "Mixed": 36,
+    "total": 479
+  },
+  "1952": {
+    "Male": 400,
+    "Female": 90,
+    "Mixed": 36,
+    "total": 526
+  },
+  "1956": {
+    "Male": 407,
+    "Female": 98,
+    "Mixed": 36,
+    "total": 541
+  },
+  "1960": {
+    "Male": 392,
+    "Female": 117,
+    "Mixed": 33,
+    "total": 542
+  },
+  "1964": {
+    "Male": 433,
+    "Female": 135,
+    "Mixed": 40,
+    "total": 608
+  },
+  "1968": {
+    "Male": 419,
+    "Female": 154,
+    "Mixed": 60,
+    "total": 633
+  },
+  "1972": {
+    "Male": 474,
+    "Female": 165,
+    "Mixed": 66,
+    "total": 705
+  },
+  "1976": {
+    "Male": 481,
+    "Female": 183,
+    "Mixed": 60,
+    "total": 724
+  },
+  "1980": {
+    "Male": 497,
+    "Female": 189,
+    "Mixed": 60,
+    "total": 746
+  },
+  "1984": {
+    "Male": 534,
+    "Female": 226,
+    "Mixed": 45,
+    "total": 805
+  },
+  "1988": {
+    "Male": 564,
+    "Female": 268,
+    "Mixed": 45,
+    "total": 877
+  },
+  "1992": {
+    "Male": 599,
+    "Female": 342,
+    "Mixed": 45,
+    "total": 986
+  },
+  "1994": {
+    "Male": 99,
+    "Female": 75,
+    "Mixed": 9,
+    "total": 183
+  },
+  "1996": {
+    "Male": 510,
+    "Female": 299,
+    "Mixed": 33,
+    "total": 842
+  },
+  "1998": {
+    "Male": 109,
+    "Female": 87,
+    "Mixed": 9,
+    "total": 205
+  },
+  "2000": {
+    "Male": 522,
+    "Female": 369,
+    "Mixed": 36,
+    "total": 927
+  },
+  "2002": {
+    "Male": 123,
+    "Female": 102,
+    "Mixed": 9,
+    "total": 234
+  },
+  "2004": {
+    "Male": 514,
+    "Female": 382,
+    "Mixed": 30,
+    "total": 926
+  },
+  "2006": {
+    "Male": 132,
+    "Female": 111,
+    "Mixed": 9,
+    "total": 252
+  },
+  "2008": {
+    "Male": 532,
+    "Female": 396,
+    "Mixed": 30,
+    "total": 958
+  },
+  "2010": {
+    "Male": 135,
+    "Female": 114,
+    "Mixed": 9,
+    "total": 258
+  },
+  "2012": {
+    "Male": 523,
+    "Female": 413,
+    "Mixed": 24,
+    "total": 960
+  },
+  "2014": {
+    "Male": 147,
+    "Female": 129,
+    "Mixed": 18,
+    "total": 294
+  },
+  "2016": {
+    "Male": 516,
+    "Female": 429,
+    "Mixed": 27,
+    "total": 972
+  },
+  "2018": {
+    "Male": 150,
+    "Female": 133,
+    "Mixed": 24,
+    "total": 307
+  },
+  "2022": {
+    "Male": 153,
+    "Female": 139,
+    "Mixed": 36,
+    "total": 328
+  },
+  "2024": {
+    "Male": 502,
+    "Female": 481,
+    "Mixed": 61,
+    "total": 1044
+  }
+}

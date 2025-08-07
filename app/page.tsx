@@ -1,103 +1,263 @@
-import Image from "next/image";
+'use client'
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+import { useEffect, useState, useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import dynamic from 'next/dynamic'
+import { ChevronDown, Medal, Globe, Users, TrendingUp, Volume2, VolumeX } from 'lucide-react'
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+// Importar componentes dinámicamente
+const OlympicTimeline = dynamic(() => import('@/components/olympic-timeline'), { ssr: false })
+const CountryDominance = dynamic(() => import('@/components/country-dominance'), { ssr: false })
+const GenderEvolution = dynamic(() => import('@/components/gender-evolution'), { ssr: false })
+const SportPopularity = dynamic(() => import('@/components/sport-popularity'), { ssr: false })
+
+export default function OlympicStorytellingPage() {
+  const [olympicData, setOlympicData] = useState<{
+    countries: any
+    gender: any
+    sports: any
+    timeline: any
+    metrics: any
+  }>({ countries: {}, gender: {}, sports: {}, timeline: {}, metrics: {} })
+  const [loading, setLoading] = useState(true)
+  const [isMuted, setIsMuted] = useState(false)
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+    layoutEffect: false,
+  })
+
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '200%'])
+  const iconFloat = useTransform(scrollYProgress, [0, 0.2], [0, -20])
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const [countries, gender, sports, timeline, metrics] = await Promise.all([
+          fetch('/data/countries.json').then((res) => res.json()),
+          fetch('/data/gender_by_year.json').then((res) => res.json()),
+          fetch('/data/sports.json').then((res) => res.json()),
+          fetch('/data/timeline.json').then((res) => res.json()),
+          fetch('/data/metrics.json').then((res) => res.json()),
+        ])
+        console.log('Datos cargados:', { countries, gender, sports, timeline, metrics })
+        setOlympicData({
+          countries,
+          gender,
+          sports,
+          timeline,
+          metrics,
+        })
+        setLoading(false)
+      } catch (error) {
+        console.error('Error al cargar datos:', error)
+        setLoading(false)
+      }
+    }
+    loadData()
+  }, [])
+
+  const toggleMute = () => {
+    if (audioRef.current) {
+      audioRef.current.muted = !isMuted
+      setIsMuted(!isMuted)
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 flex items-center justify-center">
+        <div className="text-center text-white">
+          <div className="animate-spin rounded-full h-24 w-24 md:h-32 md:w-32 border-b-2 border-white mx-auto mb-4"></div>
+          <h2 className="text-xl md:text-2xl font-bold">Embárcate en la historia olímpica...</h2>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      </div>
+    )
+  }
+
+  return (
+    <div ref={containerRef} className="relative bg-slate-900 text-white min-h-screen scroll-smooth">
+      {/* Audio de fondo */}
+      <audio ref={audioRef} src="/audio/olympic-theme.mp3" autoPlay loop />
+      <button
+        onClick={toggleMute}
+        className="fixed top-4 left-4 z-50 bg-slate-800/80 backdrop-blur-sm rounded-full p-2 md:p-3 hover:bg-slate-700 transition-colors"
+        aria-label={isMuted ? 'Activar sonido' : 'Silenciar'}
+      >
+        {isMuted ? <VolumeX className="w-5 h-5 md:w-6 md:h-6 text-white" /> : <Volume2 className="w-5 h-5 md:w-6 md:h-6 text-white" />}
+      </button>
+
+      {/* Hero Section */}
+      <section className="relative h-screen overflow-hidden bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 flex items-center justify-center">
+        <motion.div
+          style={{ y: backgroundY }}
+          className="absolute inset-0 bg-[url('/placeholder.svg?height=1080&width=1920')] bg-cover bg-center opacity-20"
+        />
+
+        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4 sm:px-6 md:px-8">
+          <motion.div
+            style={{ y: textY }}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+          >
+            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 bg-clip-text text-transparent">
+              EL LEGADO OLÍMPICO
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl lg:text-2xl mb-6 sm:mb-8 max-w-xl sm:max-w-2xl md:max-w-3xl mx-auto leading-relaxed text-balance text-shadow">
+              Hace 128 años, en Atenas 1896, nacía un sueño: los Juegos Olímpicos modernos. Desde entonces, han unido al mundo en una celebración de esfuerzo, diversidad y gloria. Explora cómo los datos cuentan esta épica historia de humanidad y triunfo.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 md:space-x-8 text-xs sm:text-sm md:text-base">
+              <motion.div style={{ y: iconFloat }} className="flex items-center space-x-2 animate-bounce-slow">
+                <Medal className="w-5 h-5 md:w-6 md:h-6 text-yellow-400" />
+                <span>{olympicData.metrics.total_medals.toLocaleString()} Medallistas</span>
+              </motion.div>
+              <motion.div style={{ y: iconFloat }} className="flex items-center space-x-2 animate-bounce-slow delay-100">
+                <Globe className="w-5 h-5 md:w-6 md:h-6 text-blue-400" />
+                <span>{olympicData.metrics.countries_count}+ Naciones</span>
+              </motion.div>
+              <motion.div style={{ y: iconFloat }} className="flex items-center space-x-2 animate-bounce-slow delay-200">
+                <Users className="w-5 h-5 md:w-6 md:h-6 text-green-400" />
+                <span>{olympicData.metrics.sports_count}+ Deportes</span>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div
+          className="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <ChevronDown className="w-6 h-6 md:w-8 md:h-8 text-white" />
+        </motion.div>
+      </section>
+
+      {/* Chapter 1: Timeline Evolution */}
+      <section className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 section-padding">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-8 sm:mb-12 md:mb-16"
+          >
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6 text-shadow">
+              UN SIGLO DE CRECIMIENTO
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 max-w-xl sm:max-w-2xl md:max-w-3xl mx-auto leading-relaxed text-balance">
+              Desde los 241 atletas de Atenas 1896 hasta los más de 11,000 en París 2024, los Juegos Olímpicos han crecido en escala y ambición. Este gráfico muestra cómo las medallas reflejan momentos clave: guerras, boicots y el ascenso global del deporte.
+            </p>
+          </motion.div>
+
+          <OlympicTimeline data={olympicData.timeline} />
+        </div>
+      </section>
+
+      {/* Chapter 2: Country Dominance */}
+      <section className="min-h-screen bg-gradient-to-b from-slate-800 to-slate-700 section-padding">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-8 sm:mb-12 md:mb-16"
+          >
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6 text-shadow">
+              TITANES DEL PODIO
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 max-w-xl sm:max-w-2xl md:max-w-3xl mx-auto leading-relaxed text-balance">
+              Algunas naciones han dejado una huella imborrable en la historia olímpica. Desde los Estados Unidos hasta potencias emergentes, este gráfico revela quiénes han dominado el medallero y cómo su legado inspira al mundo.
+            </p>
+          </motion.div>
+
+          <CountryDominance data={olympicData.countries} />
+        </div>
+      </section>
+
+      {/* Chapter 3: Gender Evolution */}
+      <section className="min-h-screen bg-gradient-to-b from-slate-700 to-slate-600 section-padding">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-8 sm:mb-12 md:mb-16"
+          >
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6 text-shadow">
+              EL TRIUNFO DE LA IGUALDAD
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 max-w-xl sm:max-w-2xl md:max-w-3xl mx-auto leading-relaxed text-balance">
+              En 1896, las mujeres no tenían lugar en los Juegos. Hoy, la paridad está al alcance. Explora cómo la inclusión femenina ha transformado los Olímpicos, desde las pioneras de 1900 hasta la casi igualdad en 2024.
+            </p>
+          </motion.div>
+
+          <GenderEvolution data={olympicData.gender} />
+        </div>
+      </section>
+
+      {/* Chapter 4: Sport Popularity */}
+      <section className="min-h-screen bg-gradient-to-b from-slate-600 to-slate-900 section-padding">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-8 sm:mb-12 md:mb-16"
+          >
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6 text-shadow">
+              LA PASIÓN DE LOS DEPORTES
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 max-w-xl sm:max-w-2xl md:max-w-3xl mx-auto leading-relaxed text-balance">
+              Del atletismo clásico al skateboarding moderno, los deportes olímpicos capturan el espíritu de cada era. Descubre cuáles disciplinas han brillado más y cómo han evolucionado con el tiempo.
+            </p>
+          </motion.div>
+
+          <SportPopularity data={olympicData.sports} />
+        </div>
+      </section>
+
+      {/* Conclusion */}
+      <section className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 section-padding flex items-center">
+        <div className="container-custom text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 sm:mb-8 text-shadow">
+              UN FUTURO SIN LÍMITES
+            </h2>
+            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 max-w-xl sm:max-w-2xl md:max-w-4xl mx-auto mb-8 sm:mb-12 leading-relaxed text-balance">
+              Los Juegos Olímpicos son más que competencia: son un testimonio de la resiliencia humana, la unidad global y la búsqueda de la grandeza. Desde 1896 hasta hoy, esta historia sigue creciendo, inspirando a cada generación a soñar más alto.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 max-w-xl sm:max-w-2xl md:max-w-4xl mx-auto">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 sm:p-6 hover-lift card-hover">
+                <TrendingUp className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-green-400 mx-auto mb-3 sm:mb-4 animate-pulse-slow" />
+                <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Crecimiento Global</h3>
+                <p className="text-gray-300 text-sm sm:text-base">De 14 países a más de 200 en competencia</p>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 sm:p-6 hover-lift card-hover">
+                <Users className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-400 mx-auto mb-3 sm:mb-4 animate-pulse-slow delay-100" />
+                <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Inclusión Universal</h3>
+                <p className="text-gray-300 text-sm sm:text-base">Hombres y mujeres, juntos en igualdad</p>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 sm:p-6 hover-lift card-hover">
+                <Medal className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-yellow-400 mx-auto mb-3 sm:mb-4 animate-pulse-slow delay-200" />
+                <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Gloria Eterna</h3>
+                <p className="text-gray-300 text-sm sm:text-base">Récords rotos, sueños alcanzados</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
     </div>
-  );
+  )
 }
