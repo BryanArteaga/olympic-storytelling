@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import dynamic from 'next/dynamic'
-import { ChevronDown, Medal, Globe, Users, TrendingUp, Volume2, VolumeX } from 'lucide-react'
+import { ChevronDown, Medal, Globe, Users, Volume2, VolumeX, TrendingUp } from 'lucide-react'
 
 // Importar componentes dinámicamente
 const OlympicTimeline = dynamic(() => import('@/components/olympic-timeline'), { ssr: false })
@@ -20,7 +20,8 @@ export default function OlympicStorytellingPage() {
     metrics: any
   }>({ countries: {}, gender: {}, sports: {}, timeline: {}, metrics: {} })
   const [loading, setLoading] = useState(true)
-  const [isMuted, setIsMuted] = useState(false)
+  const [isMuted, setIsMuted] = useState(true) // Iniciar muted para cumplir con políticas de autoplay
+  const [showPlayPrompt, setShowPlayPrompt] = useState(false) // Estado para mostrar mensaje de interacción
   const audioRef = useRef<HTMLAudioElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -61,9 +62,31 @@ export default function OlympicStorytellingPage() {
     loadData()
   }, [])
 
+  // Manejar la reproducción de audio tras interacción del usuario
+  const playAudio = async () => {
+    if (audioRef.current) {
+      try {
+        await audioRef.current.play()
+        setShowPlayPrompt(false)
+        console.log('Audio iniciado correctamente')
+      } catch (error) {
+        console.error('Error al iniciar audio:', error)
+        setShowPlayPrompt(true) // Mostrar mensaje si el autoplay falla
+      }
+    }
+  }
+
+  // Manejar el mute/unmute
   const toggleMute = () => {
     if (audioRef.current) {
-      audioRef.current.muted = !isMuted
+      if (isMuted) {
+        // Si está muted, intentar reproducir y desmutear
+        audioRef.current.muted = false
+        playAudio()
+      } else {
+        // Si no está muted, silenciar
+        audioRef.current.muted = true
+      }
       setIsMuted(!isMuted)
     }
   }
@@ -82,7 +105,9 @@ export default function OlympicStorytellingPage() {
   return (
     <div ref={containerRef} className="relative bg-slate-900 text-white min-h-screen scroll-smooth">
       {/* Audio de fondo */}
-      <audio ref={audioRef} src="/audio/olympic-theme.mp3" autoPlay loop />
+      <audio ref={audioRef} src="/audio/olympic-theme.mp3" loop muted />
+
+      {/* Botón de mute/unmute */}
       <button
         onClick={toggleMute}
         className="fixed top-4 left-4 z-50 bg-slate-800/80 backdrop-blur-sm rounded-full p-2 md:p-3 hover:bg-slate-700 transition-colors"
@@ -90,6 +115,20 @@ export default function OlympicStorytellingPage() {
       >
         {isMuted ? <VolumeX className="w-5 h-5 md:w-6 md:h-6 text-white" /> : <Volume2 className="w-5 h-5 md:w-6 md:h-6 text-white" />}
       </button>
+
+      {/* Mensaje de interacción si el autoplay falla */}
+      {showPlayPrompt && (
+        <div className="fixed top-16 left-4 z-50 bg-yellow-600/80 backdrop-blur-sm rounded-lg p-4 text-white text-sm max-w-xs">
+          Por favor, haz clic en el botón de sonido para activar la música de fondo.
+          <button
+            onClick={() => setShowPlayPrompt(false)}
+            className="ml-2 underline"
+            aria-label="Cerrar mensaje"
+          >
+            Cerrar
+          </button>
+        </div>
+      )}
 
       {/* Hero Section */}
       <section className="relative h-screen overflow-hidden bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 flex items-center justify-center">
