@@ -24,6 +24,7 @@ export default function OlympicStorytellingPage() {
   const [showPlayPrompt, setShowPlayPrompt] = useState(false) // Estado para mostrar mensaje de interacción
   const audioRef = useRef<HTMLAudioElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
+  const heroRef = useRef<HTMLDivElement>(null) // Ref para la sección Hero
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -66,18 +67,21 @@ export default function OlympicStorytellingPage() {
   const playAudio = async () => {
     if (audioRef.current) {
       try {
+        // Retrasar ligeramente la reproducción para evitar conflictos con animaciones
+        await new Promise((resolve) => setTimeout(resolve, 100))
         await audioRef.current.play()
         setShowPlayPrompt(false)
         console.log('Audio iniciado correctamente')
       } catch (error) {
         console.error('Error al iniciar audio:', error)
-        setShowPlayPrompt(true) // Mostrar mensaje si el autoplay falla
+        setShowPlayPrompt(true)
       }
     }
   }
 
   // Manejar el mute/unmute
   const toggleMute = () => {
+    console.log('Toggle mute ejecutado, isMuted actual:', isMuted)
     if (audioRef.current) {
       if (isMuted) {
         // Si está muted, intentar reproducir y desmutear
@@ -137,12 +141,12 @@ export default function OlympicStorytellingPage() {
           className="absolute inset-0 bg-[url('/placeholder.svg?height=1080&width=1920')] bg-cover bg-center opacity-20"
         />
 
-        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4 sm:px-6 md:px-8">
+        <div ref={heroRef} className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4 sm:px-6 md:px-8">
           <motion.div
-            style={{ y: textY }}
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
+            // Eliminar style={{ y: textY }} para evitar conflictos con scroll
           >
             <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 bg-clip-text text-transparent">
               EL LEGADO OLÍMPICO
