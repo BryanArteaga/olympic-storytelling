@@ -12,31 +12,32 @@ interface GenderData {
 }
 
 interface GenderEvolutionProps {
-  data: Record<number, GenderData>
+  data: Record<number, GenderData>;
+  highlightYear: string | null; // Prop para el año resaltado
+  onHighlightYearChange: (year: string) => void; // Función para actualizar el año resaltado
 }
 
-export default function GenderEvolution({ data }: GenderEvolutionProps) {
-  const [chartData, setChartData] = useState<any>(null)
-  const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: false, amount: 0.05 })
-  const [isInitialRender, setIsInitialRender] = useState(true)
+export default function GenderEvolution({ data, highlightYear, onHighlightYearChange }: GenderEvolutionProps) {
+  const [chartData, setChartData] = useState<any>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: false, amount: 0.05 });
+  const [isInitialRender, setIsInitialRender] = useState(true);
 
   useEffect(() => {
-    console.log('Estado de visibilidad:', { isInView, dataKeys: Object.keys(data).length })
+    console.log('Estado de visibilidad:', { isInView, dataKeys: Object.keys(data).length });
     if (!data || Object.keys(data).length === 0) {
-      console.log('No se renderiza el gráfico: datos vacíos', { data })
-      return
+      console.log('No se renderiza el gráfico: datos vacíos', { data });
+      return;
     }
 
-    // Forzar renderización inicial después de 1 segundo si isInView es false
     const renderChart = () => {
-      console.log('Procesando datos para el gráfico:', { isInView, isInitialRender })
-      const years = Object.keys(data).map(Number).sort((a, b) => a - b)
-      const maleData = years.map((year) => data[year].Male || 0)
-      const femaleData = years.map((year) => data[year].Female || 0)
+      console.log('Procesando datos para el gráfico:', { isInView, isInitialRender });
+      const years = Object.keys(data).map(Number).sort((a, b) => a - b);
+      const maleData = years.map((year) => data[year].Male || 0);
+      const femaleData = years.map((year) => data[year].Female || 0);
       const femalePercentage = years.map((year) =>
         data[year].total > 0 ? (data[year].Female / data[year].total) * 100 : 0
-      )
+      );
 
       setChartData({
         data: [
@@ -68,6 +69,14 @@ export default function GenderEvolution({ data }: GenderEvolutionProps) {
             line: { color: '#10B981', width: 3, dash: 'dash' },
             marker: { size: 6, color: '#10B981' },
           },
+          ...(highlightYear ? [{
+            x: [parseInt(highlightYear)],
+            y: [femalePercentage[years.indexOf(parseInt(highlightYear))] || 0],
+            name: 'Resaltado',
+            type: 'scatter',
+            mode: 'markers',
+            marker: { size: 10, color: 'red', symbol: 'diamond' },
+          }] : []),
         ],
         layout: {
           title: {
@@ -92,28 +101,27 @@ export default function GenderEvolution({ data }: GenderEvolutionProps) {
           autosize: true,
         },
         config: { responsive: true, displayModeBar: false },
-      })
+      });
 
-      console.log('Gráfico configurado:', { years, maleData, femaleData, femalePercentage })
-    }
+      console.log('Gráfico configurado:', { years, maleData, femaleData, femalePercentage, highlightYear });
+    };
 
     if (isInView || isInitialRender) {
-      renderChart()
+      renderChart();
       if (isInitialRender) {
-        setIsInitialRender(false)
+        setIsInitialRender(false);
       }
     }
 
-    // Forzar renderización inicial después de 1 segundo
     const timer = setTimeout(() => {
       if (!chartData && !isInView) {
-        console.log('Forzando renderización inicial del gráfico')
-        renderChart()
+        console.log('Forzando renderización inicial del gráfico');
+        renderChart();
       }
-    }, 1000)
+    }, 1000);
 
-    return () => clearTimeout(timer)
-  }, [isInView, data, isInitialRender, chartData])
+    return () => clearTimeout(timer);
+  }, [isInView, data, isInitialRender, chartData, highlightYear]);
 
   if (!chartData) {
     return (
@@ -121,7 +129,7 @@ export default function GenderEvolution({ data }: GenderEvolutionProps) {
         <div className="animate-spin rounded-full h-16 w-16 sm:h-24 sm:w-24 md:h-32 md:w-32 border-b-2 border-pink-500"></div>
         <p className="text-white mt-4 text-sm sm:text-base">Cargando el camino hacia la igualdad...</p>
       </div>
-    )
+    );
   }
 
   return (
@@ -142,19 +150,28 @@ export default function GenderEvolution({ data }: GenderEvolutionProps) {
       </div>
 
       <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-        <div className="bg-pink-600/20 rounded-lg p-4 sm:p-6 text-center">
+        <div
+          className={`bg-pink-600/20 rounded-lg p-4 sm:p-6 text-center ${highlightYear === '1896' ? 'bg-opacity-50' : 'hover:bg-opacity-30'}`}
+          onClick={() => onHighlightYearChange('1896')}
+        >
           <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-pink-400">0%</h3>
           <p className="text-white font-semibold text-sm sm:text-base">Mujeres en 1896</p>
           <p className="text-gray-300 text-xs sm:text-sm">Un comienzo sin ellas</p>
         </div>
 
-        <div className="bg-green-600/20 rounded-lg p-4 sm:p-6 text-center">
+        <div
+          className={`bg-green-600/20 rounded-lg p-4 sm:p-6 text-center ${highlightYear === '2024' ? 'bg-opacity-50' : 'hover:bg-opacity-30'}`}
+          onClick={() => onHighlightYearChange('2024')}
+        >
           <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-green-400">~50%</h3>
           <p className="text-white font-semibold text-sm sm:text-base">Mujeres en 2024</p>
           <p className="text-gray-300 text-xs sm:text-sm">La paridad está cerca</p>
         </div>
 
-        <div className="bg-purple-600/20 rounded-lg p-4 sm:p-6 text-center">
+        <div
+          className={`bg-purple-600/20 rounded-lg p-4 sm:p-6 text-center ${highlightYear === '1900' ? 'bg-opacity-50' : 'hover:bg-opacity-30'}`}
+          onClick={() => onHighlightYearChange('1900')}
+        >
           <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-purple-400">1900</h3>
           <p className="text-white font-semibold text-sm sm:text-base">Primeras Pioneras</p>
           <p className="text-gray-300 text-xs sm:text-sm">22 mujeres en París</p>
@@ -179,5 +196,5 @@ export default function GenderEvolution({ data }: GenderEvolutionProps) {
         </div>
       </div>
     </motion.div>
-  )
+  );
 }

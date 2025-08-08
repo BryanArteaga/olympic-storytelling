@@ -5,10 +5,11 @@ import { motion, useInView } from 'framer-motion'
 import Plot from 'react-plotly.js'
 
 interface OlympicTimelineProps {
-  data: Record<number, number>
+  data: Record<number, number>;
+  yearRange: number[];
 }
 
-export default function OlympicTimeline({ data }: OlympicTimelineProps) {
+export default function OlympicTimeline({ data, yearRange }: OlympicTimelineProps) {
   const [chartData, setChartData] = useState<any>(null)
   const [modalData, setModalData] = useState<{ year: number; event: string } | null>(null)
   const ref = useRef(null)
@@ -17,20 +18,24 @@ export default function OlympicTimeline({ data }: OlympicTimelineProps) {
   useEffect(() => {
     if (!isInView || !data) return
 
-    const years = Object.keys(data).map(Number).sort((a, b) => a - b)
-    const counts = years.map((year) => data[year])
+    const [startYear, endYear] = yearRange;
+    const filteredYears = Object.keys(data)
+      .map(Number)
+      .filter(year => year >= startYear && year <= endYear)
+      .sort((a, b) => a - b);
+    const counts = filteredYears.map((year) => data[year]);
     const annotations = [
       { x: 1916, y: 0, text: 'Cancelado (I Guerra Mundial)', showarrow: true },
       { x: 1940, y: 0, text: 'Cancelado (II Guerra Mundial)', showarrow: true },
       { x: 1944, y: 0, text: 'Cancelado (II Guerra Mundial)', showarrow: true },
       { x: 1980, y: data[1980] || 0, text: 'Boicot liderado por EE.UU.', showarrow: true },
       { x: 1984, y: data[1984] || 0, text: 'Boicot liderado por URSS', showarrow: true },
-    ]
+    ].filter(ann => filteredYears.includes(ann.x));
 
     setChartData({
       data: [
         {
-          x: years,
+          x: filteredYears,
           y: counts,
           type: 'scatter',
           mode: 'lines+markers',
@@ -58,7 +63,7 @@ export default function OlympicTimeline({ data }: OlympicTimelineProps) {
       },
       config: { responsive: true, displayModeBar: false },
     })
-  }, [isInView, data])
+  }, [isInView, data, yearRange])
 
   const handleMarkerClick = (event: any) => {
     if (event.points && event.points[0]) {

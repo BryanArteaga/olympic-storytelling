@@ -5,17 +5,18 @@ import { motion, useInView } from 'framer-motion'
 import Plot from 'react-plotly.js'
 
 interface CountryData {
-  Gold: number
-  Silver: number
-  Bronze: number
-  total: number
+  Gold: number;
+  Silver: number;
+  Bronze: number;
+  total: number;
 }
 
 interface CountryDominanceProps {
-  data: Record<string, CountryData>
+  data: Record<string, CountryData>;
+  selectedMedals: string[];
 }
 
-export default function CountryDominance({ data }: CountryDominanceProps) {
+export default function CountryDominance({ data, selectedMedals }: CountryDominanceProps) {
   const [chartData, setChartData] = useState<any>(null)
   const [modalData, setModalData] = useState<{ country: string; details: CountryData } | null>(null)
   const ref = useRef(null)
@@ -29,16 +30,38 @@ export default function CountryDominance({ data }: CountryDominanceProps) {
       .slice(0, 15)
 
     const countries = sortedCountries.map(([country]) => country)
-    const goldMedals = sortedCountries.map(([, d]) => d.Gold)
-    const silverMedals = sortedCountries.map(([, d]) => d.Silver)
-    const bronzeMedals = sortedCountries.map(([, d]) => d.Bronze)
+    const chartDataArray = [];
+
+    if (selectedMedals.includes('Gold')) {
+      chartDataArray.push({
+        x: countries,
+        y: sortedCountries.map(([, d]) => d.Gold),
+        name: 'Oro',
+        type: 'bar',
+        marker: { color: '#FFD700' },
+      });
+    }
+    if (selectedMedals.includes('Silver')) {
+      chartDataArray.push({
+        x: countries,
+        y: sortedCountries.map(([, d]) => d.Silver),
+        name: 'Plata',
+        type: 'bar',
+        marker: { color: '#C0C0C0' },
+      });
+    }
+    if (selectedMedals.includes('Bronze')) {
+      chartDataArray.push({
+        x: countries,
+        y: sortedCountries.map(([, d]) => d.Bronze),
+        name: 'Bronce',
+        type: 'bar',
+        marker: { color: '#CD7F32' },
+      });
+    }
 
     setChartData({
-      data: [
-        { x: countries, y: goldMedals, name: 'Oro', type: 'bar', marker: { color: '#FFD700' } },
-        { x: countries, y: silverMedals, name: 'Plata', type: 'bar', marker: { color: '#C0C0C0' } },
-        { x: countries, y: bronzeMedals, name: 'Bronce', type: 'bar', marker: { color: '#CD7F32' } },
-      ],
+      data: chartDataArray,
       layout: {
         title: { text: 'Naciones Líderes del Medallero', font: { size: 20, color: 'white' } },
         xaxis: { title: 'País', color: 'white', tickfont: { size: 12 }, tickangle: -45 },
@@ -53,7 +76,7 @@ export default function CountryDominance({ data }: CountryDominanceProps) {
       },
       config: { responsive: true, displayModeBar: false },
     })
-  }, [isInView, data])
+  }, [isInView, data, selectedMedals])
 
   const handleBarClick = (event: any) => {
     if (event.points && event.points[0]) {
