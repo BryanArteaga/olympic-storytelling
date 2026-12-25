@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# El Legado Olímpico
 
-## Getting Started
+Narrativa visual interactiva sobre la historia de los Juegos Olímpicos modernos, desde Atenas 1896. El proyecto reúne **20 247 medallas**, **169 países** y **77 deportes** en gráficos explorables, una línea de tiempo y narración en audio por secciones.
 
-First, run the development server:
+## Qué incluye
+
+- Portada con indicadores generales y narración introductoria.
+- Línea de tiempo de medallas por año con filtro entre 1896 y 2024.
+- Comparativa de países líderes en el medallero, con filtros por tipo de medalla.
+- Evolución de la participación por género y año, con año destacado.
+- Deportes con más medallas históricas.
+- Música de fondo y seis pistas de narración en español con controles de reproducción y silencio.
+- Interfaz responsive con animaciones al hacer scroll.
+
+## Stack
+
+- **Framework:** Next.js 14 con App Router
+- **Lenguaje:** TypeScript y React 18
+- **Estilos:** Tailwind CSS
+- **Visualización:** Plotly con `react-plotly.js`
+- **Animaciones:** Framer Motion
+- **Iconos:** lucide-react
+- **Procesamiento de datos:** Python y pandas
+
+## Datos
+
+El archivo base está en `public/dataset/all_olympic_medalists.csv` e incluye temporada, año, medalla, país, atletas, juegos, deporte, género del evento y nombre del evento.
+
+El script `script/analyze_data.py` lee ese CSV y genera los archivos agregados que consume la aplicación en `public/data/`:
+
+- `countries.json`: medallas por país y tipo.
+- `gender_by_year.json`: participación por género y año.
+- `sports.json`: medallas por deporte.
+- `timeline.json`: medallas por año.
+- `metrics.json`: totales generales.
+
+Para regenerar los datos:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pip install pandas
+python script/analyze_data.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Ejecutar en local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requisitos: Node.js 18+ y npm.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Abre `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+Para compilar y servir la versión de producción:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+npm run start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estructura
 
-## Deploy on Vercel
+```text
+app/                  Página principal, layout y estilos globales
+components/           Gráficos y componentes de interfaz
+lib/                  Utilidades
+public/data/          JSON agregados que consume la app
+public/dataset/       Dataset original en CSV
+public/audio/         Música de fondo y narraciones
+script/               Script de análisis y agregación de datos
+types/                Declaraciones de tipos
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La aplicación no necesita variables de entorno. Los datos y audios se sirven como archivos estáticos desde `public/`.
